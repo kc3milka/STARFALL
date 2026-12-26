@@ -44,7 +44,7 @@ SOUNDS:
 
 FONTS:  
 
-\n→ font: https://fonts.google.com/specimen/Gochi+Hand?preview.script=Latn
+→ font: https://fonts.google.com/specimen/Gochi+Hand?preview.script=Latn
 
 # 6. PLAY
 
