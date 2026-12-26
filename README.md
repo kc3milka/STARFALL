@@ -18,11 +18,11 @@ You are a small cat looking at the sky. Your task is to collect as much stars as
 # 5. ASSETS
 Most assets made by me, except:
 SOUNDS:
-→ shine sound: https://freesound.org/people/mokasza/sounds/810183/
-→ click sound: https://freesound.org/people/Christopherderp/sounds/342200/
-→ blink sound: https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-shine-8-268901/
+\n→ shine sound: https://freesound.org/people/mokasza/sounds/810183/
+\n→ click sound: https://freesound.org/people/Christopherderp/sounds/342200/
+\n→ blink sound: https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-shine-8-268901/
 FONTS:
-→ font: https://fonts.google.com/specimen/Gochi+Hand?preview.script=Latn
+\n→ font: https://fonts.google.com/specimen/Gochi+Hand?preview.script=Latn
 
 # 6. PLAY
 You can play the game on itch.io: https://em1lka.itch.io/starfall
