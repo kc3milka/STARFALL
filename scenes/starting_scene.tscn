@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ye5gudku064e"]
+
+[ext_resource type="Texture2D" uid="uid://b48get04pub1i" path="res://assets/graphics/START_BG.png" id="1_gnn8k"]
+[ext_resource type="Texture2D" uid="uid://djcfdga5bhikx" path="res://assets/graphics/PLAY_BUTTON.png" id="2_ileah"]
+[ext_resource type="Script" uid="uid://nnr4l2ec6pqa" path="res://scripts/play_button.gd" id="3_gnn8k"]
+[ext_resource type="AudioStream" uid="uid://bxp4ducbrfvs7" path="res://assets/sounds/blink.wav" id="4_oemso"]
+
+[node name="starting_scene" type="Node2D" unique_id=1968686254]
+
+[node name="background" type="Sprite2D" parent="." unique_id=1656520047]
+position = Vector2(575, 360.00003)
+scale = Vector2(0.60291666, 0.6029166)
+texture = ExtResource("1_gnn8k")
+
+[node name="play_button" type="TextureButton" parent="." unique_id=1358391048]
+unique_name_in_owner = true
+offset_left = -159.00006
+offset_top = 92.0
+offset_right = 1341.0
+offset_bottom = 892.0
+scale = Vector2(0.2, 0.2)
+pivot_offset = Vector2(750, 400)
+texture_normal = ExtResource("2_ileah")
+ignore_texture_size = true
+stretch_mode = 3
+script = ExtResource("3_gnn8k")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="play_button" unique_id=1239363051]
+unique_name_in_owner = true
+stream = ExtResource("4_oemso")
+volume_db = 10.0
+
+[connection signal="pressed" from="play_button" to="play_button" method="_on_pressed"]

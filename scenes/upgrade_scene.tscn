@@ -1,0 +1,433 @@
+[gd_scene format=3 uid="uid://cbu88fg70rtku"]
+
+[ext_resource type="Script" uid="uid://bu6c7y2cwdo4n" path="res://scripts/upgrade_scene.gd" id="1_l0kjk"]
+[ext_resource type="Texture2D" uid="uid://cl5rxfxw5p6su" path="res://assets/graphics/UPGRADE_BG.png" id="2_n56xj"]
+[ext_resource type="Texture2D" uid="uid://bn7l7bq2oqiur" path="res://assets/graphics/UPGRADE_PANEL.png" id="3_xcxr5"]
+[ext_resource type="FontFile" uid="uid://dlcsim4aikvx2" path="res://assets/font.ttf" id="4_wu7kq"]
+[ext_resource type="Script" uid="uid://bncpk7rypxtva" path="res://scripts/size_label.gd" id="5_n56xj"]
+[ext_resource type="Script" uid="uid://843kfnrsm7e0" path="res://scripts/speed_label.gd" id="6_l0kjk"]
+[ext_resource type="Texture2D" uid="uid://du8c05ks5td82" path="res://assets/graphics/STAR.png" id="7_www54"]
+[ext_resource type="Script" uid="uid://sxmxhl6unnjc" path="res://scripts/score_label.gd" id="8_l0kjk"]
+[ext_resource type="Script" uid="uid://jicv8x4tvt3v" path="res://scripts/stars_label.gd" id="9_l0kjk"]
+[ext_resource type="Texture2D" uid="uid://bx8fldv6d3ish" path="res://assets/graphics/UPGRADE_BUTTON.png" id="10_1wguf"]
+[ext_resource type="AudioStream" uid="uid://bxp4ducbrfvs7" path="res://assets/sounds/blink.wav" id="11_ep48c"]
+[ext_resource type="Texture2D" uid="uid://bjvqewmshnkqv" path="res://assets/graphics/GAME_BUTTON.png" id="12_unafb"]
+[ext_resource type="Script" uid="uid://cfjd0fllcia2w" path="res://scripts/game_button.gd" id="13_nc0nc"]
+[ext_resource type="AudioStream" uid="uid://c0hyksr3ufa48" path="res://assets/sounds/shine.mp3" id="14_n56xj"]
+
+[node name="upgrade_scene" type="Node2D" unique_id=1360288439]
+script = ExtResource("1_l0kjk")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1781767460]
+position = Vector2(576.6, 319.12497)
+scale = Vector2(0.6114583, 0.61145836)
+texture = ExtResource("2_n56xj")
+
+[node name="upgrade_background" type="Sprite2D" parent="." unique_id=104858901]
+position = Vector2(914, 358)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_xcxr5")
+
+[node name="size_Label" type="Label" parent="." unique_id=1264912622]
+offset_left = 714.0
+offset_top = 100.0
+offset_right = 1109.0
+offset_bottom = 337.0
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 60
+text = "SIZE"
+
+[node name="sizeLabel" type="Label" parent="size_Label" unique_id=1889146169]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 55.0
+offset_right = 177.0
+offset_bottom = 178.0
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 40
+text = "+0% size
+cost: 0"
+script = ExtResource("5_n56xj")
+
+[node name="speed_Label" type="Label" parent="." unique_id=585347430]
+offset_left = 702.0
+offset_top = 286.0
+offset_right = 1097.0
+offset_bottom = 523.0
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 60
+text = "SPEED"
+
+[node name="speedLabel" type="Label" parent="speed_Label" unique_id=1989551101]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 51.0
+offset_right = 182.0
+offset_bottom = 174.0
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 40
+text = "+50 speed
+cost: 0"
+script = ExtResource("6_l0kjk")
+
+[node name="starcounter" type="Sprite2D" parent="." unique_id=2141814610]
+position = Vector2(46.99994, 59)
+scale = Vector2(0.13250001, 0.1325)
+texture = ExtResource("7_www54")
+
+[node name="Label" type="Label" parent="starcounter" unique_id=2099387868]
+offset_left = 339.62262
+offset_top = -188.67926
+offset_right = 1252.8301
+offset_bottom = 153.32074
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 300
+text = ": 0"
+script = ExtResource("8_l0kjk")
+
+[node name="stars_Label" type="Label" parent="." unique_id=817514274]
+offset_left = 704.0
+offset_top = 494.0
+offset_right = 1099.0
+offset_bottom = 731.0
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 60
+text = "STARS"
+
+[node name="starsLabel" type="Label" parent="stars_Label" unique_id=1646017164]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 58.0
+offset_right = 176.0
+offset_bottom = 181.0
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("4_wu7kq")
+theme_override_font_sizes/font_size = 40
+text = "+0% stars
+cost: 0"
+script = ExtResource("9_l0kjk")
+
+[node name="size_button" type="TextureButton" parent="." unique_id=652504649]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 930.0
+offset_top = 122.0
+offset_right = 1130.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 50)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.12, 0.12)
+texture_normal = ExtResource("10_1wguf")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="size_button" unique_id=1813923656]
+stream = ExtResource("11_ep48c")
+volume_db = 10.0
+
+[node name="speed_button" type="TextureButton" parent="." unique_id=705958635]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 931.0
+offset_top = 306.0
+offset_right = 1131.0
+offset_bottom = 406.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 50)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.12, 0.12)
+texture_normal = ExtResource("10_1wguf")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="speed_button" unique_id=1074317188]
+stream = ExtResource("11_ep48c")
+volume_db = 10.0
+
+[node name="stars_button" type="TextureButton" parent="." unique_id=199796785]
+offset_left = 932.0
+offset_top = 509.0
+offset_right = 1132.0
+offset_bottom = 609.0
+pivot_offset = Vector2(100, 50)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.12, 0.12)
+texture_normal = ExtResource("10_1wguf")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="stars_button" unique_id=1442778039]
+stream = ExtResource("11_ep48c")
+volume_db = 10.0
+
+[node name="gameButton" type="TextureButton" parent="." unique_id=1705247711]
+offset_left = -418.0
+offset_top = 65.00003
+offset_right = 582.0
+offset_bottom = 1065.0
+scale = Vector2(0.15, 0.15)
+pivot_offset = Vector2(500, 500)
+texture_normal = ExtResource("12_unafb")
+ignore_texture_size = true
+stretch_mode = 3
+script = ExtResource("13_nc0nc")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="gameButton" unique_id=540943096]
+stream = ExtResource("11_ep48c")
+volume_db = 10.0
+
+[node name="size_constellation" type="Node2D" parent="." unique_id=1637763874]
+unique_name_in_owner = true
+position = Vector2(919, 352)
+scale = Vector2(0.4, 0.4)
+
+[node name="size1" type="Sprite2D" parent="size_constellation" unique_id=1322836159]
+visible = false
+position = Vector2(-1727.4996, -789.9999)
+scale = Vector2(0.12499998, 0.12499998)
+texture = ExtResource("7_www54")
+
+[node name="size2" type="Sprite2D" parent="size_constellation" unique_id=727338175]
+visible = false
+position = Vector2(-1517.4998, -557.5)
+scale = Vector2(0.12499998, 0.12499998)
+texture = ExtResource("7_www54")
+
+[node name="Line1" type="Line2D" parent="size_constellation/size2" unique_id=983312653]
+top_level = true
+position = Vector2(100, 100)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(292, -110, 398, 28)
+
+[node name="size3" type="Sprite2D" parent="size_constellation" unique_id=106537369]
+visible = false
+position = Vector2(-1197.4999, -674.99994)
+scale = Vector2(0.12499999, 0.12499999)
+texture = ExtResource("7_www54")
+
+[node name="Line2" type="Line2D" parent="size_constellation/size3" unique_id=514015046]
+top_level = true
+position = Vector2(200, 100)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(448, -24, 272, 36)
+
+[node name="size4" type="Sprite2D" parent="size_constellation" unique_id=1286821545]
+visible = false
+position = Vector2(-1007.4999, -335)
+scale = Vector2(0.12499999, 0.12499999)
+texture = ExtResource("7_www54")
+
+[node name="Line3" type="Line2D" parent="size_constellation/size4" unique_id=386175220]
+top_level = true
+position = Vector2(499.5302, 100.48589)
+scale = Vector2(0.5033557, 0.4984326)
+points = PackedVector2Array(-84.49335, -29.062881, 12.8533325, 201.66037)
+
+[node name="size5" type="Sprite2D" parent="size_constellation" unique_id=893757387]
+visible = false
+position = Vector2(-849.9999, -605)
+scale = Vector2(0.12499999, 0.12499999)
+texture = ExtResource("7_www54")
+
+[node name="Line4" type="Line2D" parent="size_constellation/size5" unique_id=1089106429]
+top_level = true
+position = Vector2(500, 100)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(162, 52, 52, 196)
+
+[node name="speed_constellation" type="Node2D" parent="." unique_id=682720710]
+unique_name_in_owner = true
+position = Vector2(129, 212.00002)
+rotation = -0.116937056
+
+[node name="speed1" type="Sprite2D" parent="speed_constellation" unique_id=1627097220]
+visible = false
+position = Vector2(-81, -59)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="speed2" type="Sprite2D" parent="speed_constellation" unique_id=2045770629]
+visible = false
+position = Vector2(33, -41)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="Line1" type="Line2D" parent="speed_constellation/speed2" unique_id=1385518270]
+top_level = true
+position = Vector2(100, 100)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-76, 118, 82, 126)
+
+[node name="speed3" type="Sprite2D" parent="speed_constellation" unique_id=1962537647]
+visible = false
+position = Vector2(60, 47)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="Line2" type="Line2D" parent="speed_constellation/speed3" unique_id=948039123]
+top_level = true
+position = Vector2(100, 100)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(128, 170, 172, 274)
+
+[node name="speed4" type="Sprite2D" parent="speed_constellation" unique_id=310546962]
+visible = false
+position = Vector2(108, 119)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="Line3" type="Line2D" parent="speed_constellation/speed4" unique_id=1308159828]
+top_level = true
+position = Vector2(100, 100)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(202, 334, 280, 408)
+
+[node name="speed5" type="Sprite2D" parent="speed_constellation" unique_id=394401389]
+visible = false
+position = Vector2(297, 98)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="Line7" type="Line2D" parent="speed_constellation/speed5" unique_id=1517744200]
+top_level = true
+position = Vector2(200, 200)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(144, 230, 438, 162)
+
+[node name="speed6" type="Sprite2D" parent="speed_constellation" unique_id=1785068336]
+visible = false
+position = Vector2(284, 183)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="Line6" type="Line2D" parent="speed_constellation/speed6" unique_id=384629508]
+top_level = true
+position = Vector2(200, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(474, -324, 476, -414)
+
+[node name="speed7" type="Sprite2D" parent="speed_constellation" unique_id=1715227763]
+visible = false
+position = Vector2(168.00003, 195)
+scale = Vector2(0.049999993, 0.049999993)
+texture = ExtResource("7_www54")
+
+[node name="Line5" type="Line2D" parent="speed_constellation/speed7" unique_id=1887955250]
+top_level = true
+position = Vector2(419.99902, 0)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-159.99805, 768, -7.998047, 734)
+
+[node name="Line4" type="Line2D" parent="speed_constellation/speed7" unique_id=1263100881]
+top_level = true
+position = Vector2(200, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(118, -334, 206, -256)
+
+[node name="stars_constellation" type="Node2D" parent="." unique_id=1287877078]
+unique_name_in_owner = true
+position = Vector2(919.00006, 352)
+scale = Vector2(0.4, 0.4)
+
+[node name="stars1" type="Sprite2D" parent="stars_constellation" unique_id=1279213300]
+visible = false
+position = Vector2(-1675, 552.50006)
+rotation = -0.116937056
+scale = Vector2(0.12499997, 0.12499997)
+texture = ExtResource("7_www54")
+
+[node name="stars2" type="Sprite2D" parent="stars_constellation" unique_id=52817908]
+visible = false
+position = Vector2(-1467.5, 657.50006)
+rotation = -0.116937056
+scale = Vector2(0.12499997, 0.12499997)
+texture = ExtResource("7_www54")
+
+[node name="Line9" type="Line2D" parent="stars_constellation/stars2" unique_id=1532790445]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-458, 162, -368, 200)
+
+[node name="stars3" type="Sprite2D" parent="stars_constellation" unique_id=1055299627]
+visible = false
+position = Vector2(-1162.5001, 467.50006)
+rotation = -0.116937056
+scale = Vector2(0.12499997, 0.12499997)
+texture = ExtResource("7_www54")
+
+[node name="Line9" type="Line2D" parent="stars_constellation/stars3" unique_id=1951988515]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-294, 208, -118, 90)
+
+[node name="stars4" type="Sprite2D" parent="stars_constellation" unique_id=913434899]
+visible = false
+position = Vector2(-917.4999, 542.50006)
+rotation = -0.116937056
+scale = Vector2(0.12499997, 0.12499997)
+texture = ExtResource("7_www54")
+
+[node name="Line9" type="Line2D" parent="stars_constellation/stars4" unique_id=2001099078]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-58, 76, 84, 114)
+
+[node name="stars5" type="Sprite2D" parent="stars_constellation" unique_id=1773334676]
+visible = false
+position = Vector2(-1045.0002, 265.00003)
+rotation = -0.116937056
+scale = Vector2(0.12499997, 0.12499997)
+texture = ExtResource("7_www54")
+
+[node name="Line9" type="Line2D" parent="stars_constellation/stars5" unique_id=1627666872]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(22, -56, 96, 90)
+
+[node name="Line8" type="Line2D" parent="stars_constellation/stars5" unique_id=11978771]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-76, 48, -18, -60)
+
+[node name="stars6" type="Sprite2D" parent="stars_constellation" unique_id=1337725091]
+visible = false
+position = Vector2(-1387.5002, 385.00006)
+rotation = -0.116937056
+scale = Vector2(0.12499997, 0.12499997)
+texture = ExtResource("7_www54")
+
+[node name="Line8" type="Line2D" parent="stars_constellation/stars6" unique_id=260927725]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-242, 14, -110, 54)
+
+[node name="Line9" type="Line2D" parent="stars_constellation/stars6" unique_id=666459722]
+top_level = true
+position = Vector2(500, 500)
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(-470, 112, -302, 28)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2009811017]
+stream = ExtResource("14_n56xj")
+volume_db = 10.0
+
+[connection signal="pressed" from="size_button" to="." method="_on_size_button_pressed"]
+[connection signal="pressed" from="speed_button" to="." method="_on_speed_button_pressed"]
+[connection signal="pressed" from="stars_button" to="." method="_on_stars_button_pressed"]
+[connection signal="pressed" from="gameButton" to="gameButton" method="_on_pressed"]

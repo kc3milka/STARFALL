@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://wjn0m3bdldo5"]
+
+[ext_resource type="PackedScene" uid="uid://di8xb8tki6ojm" path="res://scenes/player.tscn" id="1_0f027"]
+[ext_resource type="Script" uid="uid://dcenti603n336" path="res://scripts/main_scene.gd" id="1_gyfs4"]
+[ext_resource type="PackedScene" uid="uid://c6sop7ofsha81" path="res://scenes/star.tscn" id="2_2c62f"]
+[ext_resource type="Texture2D" uid="uid://dda1rpaookxik" path="res://assets/graphics/MAIN_BG.png" id="2_d5x1h"]
+[ext_resource type="Texture2D" uid="uid://du8c05ks5td82" path="res://assets/graphics/STAR.png" id="5_8mm7a"]
+[ext_resource type="FontFile" uid="uid://dlcsim4aikvx2" path="res://assets/font.ttf" id="6_7ycvg"]
+[ext_resource type="Script" uid="uid://sxmxhl6unnjc" path="res://scripts/score_label.gd" id="6_hq1ik"]
+[ext_resource type="Texture2D" uid="uid://bp6xocs60a1jc" path="res://assets/graphics/CONSTELLATIONS_BUTTON.png" id="7_nfk4m"]
+[ext_resource type="Script" uid="uid://crnomh2amqsxy" path="res://scripts/constellations_button.gd" id="8_66tet"]
+[ext_resource type="AudioStream" uid="uid://bxp4ducbrfvs7" path="res://assets/sounds/blink.wav" id="11_qwutr"]
+
+[sub_resource type="GDScript" id="GDScript_6wevv"]
+script/source = "extends Timer
+"
+
+[node name="main_scene" type="Node2D" unique_id=1185111377]
+script = ExtResource("1_gyfs4")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1007407440]
+position = Vector2(579.1111, 325.81247)
+scale = Vector2(0.6015046, 0.6015046)
+texture = ExtResource("2_d5x1h")
+
+[node name="player" parent="." unique_id=602962769 instance=ExtResource("1_0f027")]
+position = Vector2(568, 545)
+
+[node name="star" parent="." unique_id=2014202356 instance=ExtResource("2_2c62f")]
+position = Vector2(1646, 48)
+
+[node name="Timer" type="Timer" parent="." unique_id=1138912882]
+unique_name_in_owner = true
+autostart = true
+script = SubResource("GDScript_6wevv")
+
+[node name="starcounter" type="Sprite2D" parent="." unique_id=815889784]
+position = Vector2(42, 61)
+scale = Vector2(0.13250001, 0.1325)
+texture = ExtResource("5_8mm7a")
+
+[node name="Label" type="Label" parent="starcounter" unique_id=1153889565]
+offset_left = 339.62262
+offset_top = -188.67926
+offset_right = 1252.8301
+offset_bottom = 153.32074
+theme_override_fonts/font = ExtResource("6_7ycvg")
+theme_override_font_sizes/font_size = 300
+text = ": 0"
+script = ExtResource("6_hq1ik")
+
+[node name="constellations_button" type="TextureButton" parent="." unique_id=403055703]
+unique_name_in_owner = true
+offset_left = 996.0
+offset_top = 4.0
+offset_right = 1146.0
+offset_bottom = 154.0
+pivot_offset = Vector2(75, 75)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.15, 0.15)
+texture_normal = ExtResource("7_nfk4m")
+ignore_texture_size = true
+stretch_mode = 3
+script = ExtResource("8_66tet")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="constellations_button" unique_id=138115380]
+unique_name_in_owner = true
+stream = ExtResource("11_qwutr")
+volume_db = 10.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="constellations_button" to="constellations_button" method="_on_pressed"]

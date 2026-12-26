@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://di8xb8tki6ojm"]
+
+[ext_resource type="Script" uid="uid://dusfjp2sogpgt" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cesvgti0up7mg" path="res://assets/graphics/cat/sketch1798313784550.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://6sary06poet7" path="res://assets/spritesheet2.png" id="3_dqkch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wevv"]
+size = Vector2(145, 131)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("3_dqkch")
+region = Rect2(0, 1080, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("3_dqkch")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("3_dqkch")
+region = Rect2(1080, 1080, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("3_dqkch")
+region = Rect2(1080, 0, 1080, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ckrfe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}],
+"loop": 0,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_ur7pv"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y4r1p"]
+_data = {
+&"new_animation": SubResource("Animation_ur7pv")
+}
+
+[node name="player" type="CharacterBody2D" unique_id=602962769]
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611912776]
+position = Vector2(10.5, -2.5)
+shape = SubResource("RectangleShape2D_6wevv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=651694421]
+position = Vector2(-7.999998, 9.999999)
+scale = Vector2(0.20671296, 0.20671296)
+sprite_frames = SubResource("SpriteFrames_ckrfe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=311971452]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_y4r1p")

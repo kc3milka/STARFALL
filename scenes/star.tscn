@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c6sop7ofsha81"]
+
+[ext_resource type="Script" uid="uid://nisdbcsrewyg" path="res://scripts/star.gd" id="1_ef0hr"]
+[ext_resource type="Texture2D" uid="uid://du8c05ks5td82" path="res://assets/graphics/STAR.png" id="2_8d8bx"]
+[ext_resource type="AudioStream" uid="uid://rknb4c6msn4y" path="res://assets/sounds/click.mp3" id="3_8lrp4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ckrfe"]
+radius = 22.0
+
+[node name="star" type="Area2D" unique_id=1715783648]
+script = ExtResource("1_ef0hr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=116479243]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_ckrfe")
+
+[node name="star" type="Sprite2D" parent="." unique_id=418645783]
+position = Vector2(-2.9999998, 2)
+scale = Vector2(0.096249916, 0.09624992)
+texture = ExtResource("2_8d8bx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1311598637]
+process_mode = 3
+stream = ExtResource("3_8lrp4")
+volume_db = 10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
