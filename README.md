@@ -15,7 +15,9 @@ You are a small cat looking at the sky. Your task is to collect as much stars as
 → build constellations  
 
 
-# 3. SCREENSHOTS
+# 3. SCREENSHOTS  
+
+![Starfall Gameplay](gifs/Nagrywanie ekranu 2026-12-27002412)
 
 # 4. BUILT WITH  
 
