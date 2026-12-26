@@ -17,7 +17,7 @@ You are a small cat looking at the sky. Your task is to collect as much stars as
 
 # 3. SCREENSHOTS  
 
-![Starfall Gameplay](gifs/1)  
+ <img src="gifs/1.gif" width="600"> 
 
 ![Starfall Gameplay](gifs/2)  
 
