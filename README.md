@@ -17,7 +17,11 @@ You are a small cat looking at the sky. Your task is to collect as much stars as
 
 # 3. SCREENSHOTS  
 
-![Starfall Gameplay](gifs/Nagrywanie ekranu 2026-12-27002412)
+![Starfall Gameplay](gifs/1)  
+
+![Starfall Gameplay](gifs/2)  
+
+![Starfall Gameplay](gifs/3)
 
 # 4. BUILT WITH  
 
