@@ -15,13 +15,13 @@ You are a small cat looking at the sky. Your task is to collect as much stars as
 → build constellations  
 
 
-# 3. SCREENSHOTS  
+# 3. GAMEPLAY  
 
  <img src="gifs/1.gif" width="600"> 
 
-![Starfall Gameplay](gifs/2)  
+ <img src="gifs/2.gif" width="600">  
 
-![Starfall Gameplay](gifs/3)
+ <img src="gifs/3.gif" width="600">
 
 # 4. BUILT WITH  
 
